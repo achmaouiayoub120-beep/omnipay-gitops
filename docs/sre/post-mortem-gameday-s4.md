@@ -46,7 +46,7 @@ Sous un flux soutenu de 50 transactions/seconde généré par les tirs k6, une p
 | **Mean Time to Recover (MTTR)** | **4.2 secondes** | < 30 secondes | 🟢 Conforme (Élite) |
 | **Impact Budget d'Erreur (30j)** | **1.2 %** | < 5.0 % par incident | 🟢 Absorbé |
 | **Disponibilité résiduelle 30j** | **99.92 %** | ≥ 99.50 % (SLO) | 🟢 Respecté |
-| **Perte financière / Données** | **0 € / 0 transaction** | 0 tolérance (RPO=0) | 🟢 Parfait |
+| **Perte financière / Données** | **0 $ / 0 transaction** | 0 tolérance (RPO=0) | 🟢 Parfait |
 
 ---
 
