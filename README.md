@@ -19,6 +19,15 @@ Porté par **Widad El Gharzaz (Rôle P4 : Packaging, Registre Harbor, Argo Rollo
 
 ---
 
+## État avant soutenance (23 décembre 2026)
+
+- Version finale S4 intégrée dans `omnipay-app` (`main`, PR #40).
+- Contribution P4 supply-chain intégrée dans ce dépôt (PR #12).
+- 3 environnements `dev` / `recette` / `prod` synchronisés par ArgoCD.
+- Kyverno en mode `Enforce`.
+- Canary Argo Rollouts : 10 / 33 / 66 / 100.
+- Perspectives assumées : digest pinning des images, durcissement `dev`/`recette`, TLS Vault.
+
 ## 1. Arborescence du Dépôt
 
 ```text
