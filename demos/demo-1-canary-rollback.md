@@ -1,7 +1,9 @@
 # Démonstration 1 — Déploiement Progressif Canary et Rollback Automatique (Argo Rollouts)
 
+> Guide de scénario : les résultats décrits sont les **résultats attendus**, à démontrer en live (prérequis : cluster, Argo Rollouts et Prometheus déployés).
+
 **Projet** : OmniPay Zero-Trust  
-**Rôle** : P4 — Widad El Gharzaz (Ingénieure Packaging, Registre Harbor, Argo Rollouts & Kyverno)  
+**Rôle** : P4 — Widad El Gharzaz (Étudiante Bachelor CSTC Packaging, Registre Harbor, Argo Rollouts & Kyverno)  
 **Composants démontrés** : Argo Rollouts, Prometheus (`kube-prometheus-stack`), AnalysisTemplate, Kubernetes K3s  
 **Objectif pour le jury** : Démontrer la résilience opérationnelle totale de la banque OmniPay. En cas de mise en production d'une version applicative régressée (`v2-bad` générant des erreurs HTTP 5xx), le système limite le rayon d'impact (Blast Radius) à 10% du trafic, détecte automatiquement l'anomalie via Prometheus et avorte le déploiement avec retour arrière immédiat à 100% sur la version saine, en moins de 30 secondes sans la moindre action humaine.
 

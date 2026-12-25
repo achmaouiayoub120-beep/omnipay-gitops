@@ -1,5 +1,7 @@
 # OmniPay Zero-Trust — Dépôt GitOps (`omnipay-gitops`)
 
+> Badges = configuration versionnée dans Git ; démonstration live partielle (voir « État avant soutenance »). Projet académique : EST Sidi Bennour (EST-SB), Bachelor CSTC, promo 2026.
+
 [![GitOps: ArgoCD](https://img.shields.io/badge/GitOps-ArgoCD%2030005-orange.svg)](https://argo-cd.readthedocs.io/)
 [![Admission: Kyverno](https://img.shields.io/badge/Admission-Kyverno%20Enforce-blue.svg)](https://kyverno.io/)
 [![Supply Chain: Cosign](https://img.shields.io/badge/Supply%20Chain-Cosign%20Signed-purple.svg)](https://sigstore.dev/)
@@ -8,24 +10,27 @@
 [![SonarQube: 30003](https://img.shields.io/badge/Quality%20Gate-SonarQube%2030003-brightgreen.svg)](https://sonarqube.org/)
 [![Monitoring: Prometheus](https://img.shields.io/badge/Monitoring-Prometheus%2030900-red.svg)](https://prometheus.io/)
 
-Ce dépôt constitue la **source unique de vérité** (Single Source of Truth) pour l'état désiré du cluster Kubernetes K3s de la néobanque **OmniPay Zero-Trust**, synchronisé en continu par **ArgoCD**.
+Ce dépôt constitue la **source unique de vérité** (Single Source of Truth) pour l'état désiré du cluster Kubernetes K3s de la néobanque **OmniPay Zero-Trust**, dont l'état désiré est versionné dans Git et réconcilié par **ArgoCD** (configuration versionnée ; démonstration live partielle, voir « État avant soutenance »).
 
 Porté par **Widad El Gharzaz (Rôle P4 : Packaging, Registre Harbor, Argo Rollouts & Kyverno)**, ce dépôt met en œuvre les principes fondamentaux de la sécurité **Zero-Trust** et de la résilience **SRE** :
-- **Zéro secret dans Git** : Aucun mot de passe ni certificat sensible n'est versionné en clair.
-- **Vérification d'authenticité cryptographique** : Admission stricte avec **Kyverno** bloquant impitoyablement toute image non signée par **Cosign** (Démo 2).
+- **Objectif zéro secret dans Git** : les secrets de production doivent rester hors Git (Jenkins Credentials, Vault/External Secrets) ; ce dépôt de laboratoire contient encore des valeurs de démonstration, à ne jamais réutiliser hors du lab.
+- **Vérification d'authenticité cryptographique** : Politique **Kyverno** `verify-omnipay-image-signature` configurée en `Enforce` pour `omnipay-recette` et `omnipay-prod`, refusant les images non signées par **Cosign** (configuration versionnée dans Git ; démonstration live partielle, Démo 2).
 - **Durcissement au Runtime & Mutation** : Politiques Kyverno interdisant les volumes `hostPath`, le mode `privileged`, les capacités Linux critiques, et forçant `readOnlyRootFilesystem: true` ainsi que l'injection automatique des labels Zero-Trust et du `seccompProfile: RuntimeDefault`.
-- **Résilience opérationnelle mesurée** : Déploiements progressifs **Canary (10% -> 33% -> 66% -> 100%)** avec **Argo Rollouts** et **rollback automatique en moins de 30 secondes** lors de la détection d'anomalies HTTP 5xx par **Prometheus** (Démo 1).
+- **Résilience conçue** : Déploiements progressifs **Canary (10% -> 33% -> 66% -> 100%)** configurés avec **Argo Rollouts**, rollback automatique visé en moins de 30 secondes lors de la détection d'anomalies HTTP 5xx par **Prometheus** (non mesuré en live à ce jour, Démo 1).
 - **Traçabilité totale** : Tout changement d'état résulte d'un commit Git respectant les **Conventional Commits**.
 
 ---
 
-## État avant soutenance (23 décembre 2026)
+## État avant soutenance (mis à jour le 25 décembre 2026, soutenance le 31 décembre 2026)
 
-- Version finale S4 intégrée dans `omnipay-app` (`main`, PR #40).
+État honnête : la configuration ci-dessous est **versionnée dans Git** ; la **démonstration live est partielle** (Harbor, SonarQube et Grafana non déployés en live les 23-24 décembre, pods `dev`/`recette` en `ImagePullBackOff`, politique Kyverno Cosign absente en live). La source de vérité détaillée est [docs/p4-delivery-validation.md](docs/p4-delivery-validation.md).
+
+- Version finale S4 intégrée dans `omnipay-app` (`main`, PR #40) : Spring Boot 4.0.11 / Java 21, 158 tests (73 JUnit + 85 Vitest), JWT HS256 (1 h).
 - Contribution P4 supply-chain intégrée dans ce dépôt (PR #12).
-- 3 environnements `dev` / `recette` / `prod` synchronisés par ArgoCD.
-- Kyverno en mode `Enforce`.
-- Canary Argo Rollouts : 10 / 33 / 66 / 100.
+- 3 environnements `dev` / `recette` / `prod` définis dans Git et déclarés dans l'ApplicationSet ArgoCD (sync automatique `dev`/`recette`, manuelle `prod`) ; synchronisation live partielle.
+- Politiques Kyverno configurées en `Enforce` dans Git (4 validate + 1 mutate) ; politique Cosign absente en live les 23-24 décembre.
+- Canary Argo Rollouts configuré : 10 / 33 / 66 / 100 (démonstration live partielle).
+- Tags d'images de démonstration (`latest` en `dev`, `1.0.0` en `recette`/`prod`), aucun digest publié vérifié à ce jour.
 - Perspectives assumées : digest pinning des images, durcissement `dev`/`recette`, TLS Vault.
 
 ## 1. Arborescence du Dépôt
@@ -109,13 +114,19 @@ omnipay-gitops/
 │   ├── demo-3-devsecops-pipeline.md                # Guide pas à pas jury : Pipeline CI/CD DevSecOps
 │   └── demo-5-gameday-slo.md                       # Guide pas à pas jury : GameDay & résilience SLO
 └── docs/
+    ├── p4-delivery-validation.md                   # État réel de livraison P4 (source de vérité)
+    ├── gitops/                                     # Guide jury supply chain
+    ├── soutenance/                                 # Mémos oraux P4 et P5
+    ├── sre/                                        # Post-mortem GameDay (scénario) et modèle
+    ├── assets/                                     # Captures dashboards
     └── adr/                                        # Registre des Décisions d'Architecture
         ├── README.md
         ├── ADR-002.md                              # Registre privé Harbor avec scan Trivy
         ├── ADR-004.md                              # Modèle GitOps ArgoCD & ApplicationSet
         ├── ADR-005.md                              # Chaîne supply chain : SBOM Syft, Cosign & Kyverno
-        ├── ADR-007.md                              # Stratégie Canary initiale Argo Rollouts
-        └── ADR-012.md                              # Déploiement progressif Canary & auto-rollback < 30s
+        ├── ADR-007.md                              # Stratégie Canary initiale (supersédée par ADR-012)
+        ├── ADR-012.md                              # Déploiement progressif Canary & auto-rollback < 30s
+        └── ADR-013.md                              # Observabilité et traçabilité OpenTelemetry
 ```
 
 ---
@@ -129,7 +140,7 @@ L'architecture réseau du cluster K3s respecte un plan d'adressage strict sans a
 | **Harbor Registry** | **30002** | `http://harbor.omnipay.local:30002` | HTTP / OCI Registry & Scanner Trivy | `admin` / `HarborAdminOmniPay2026!` |
 | **SonarQube Community** | **30003** | `http://sonarqube.omnipay.local:30003` | HTTP / Quality Gate Zero-Trust | `admin` / `admin` (puis rotation) |
 | **ArgoCD UI** | **30005** | `http://argocd.omnipay.local:30005` | HTTPS / Contrôleur GitOps | `admin` / (secret `argocd-initial-admin-secret`) |
-| **Vault UI** | **30006** | `http://vault.omnipay.local:30006` | HTTP / Gestionnaire de Secrets (P2) | Token Root / Unseal Keys |
+| **Vault UI** | **30006** | `http://vault.omnipay.local:30006` | HTTP / Gestionnaire de Secrets (perspective, non déployé dans ce dépôt) | Token Root / Unseal Keys |
 | **Grafana Dashboards** | **30300** | `http://grafana.omnipay.local:30300` | HTTP / Tableaux de bord SRE & SLO | `admin` / `prom-operator` |
 | **Prometheus Server** | **30900** (et interne `:9090`) | `http://prometheus.omnipay.local:30900` | HTTP / Métriques & PromQL | N/A |
 | **Argo Rollouts Dashboard** | **3100** | `http://localhost:3100` | HTTP / Visualisation Canary en direct | Accessible via `kubectl argo rollouts dashboard` |
@@ -167,7 +178,7 @@ chmod +x scripts/*.sh platform/*/*.sh platform/*/*/*.sh
   2. Palier 1 Canary : 1 pod déployé (Blast Radius limité à 10%).
   3. L'`AnalysisTemplate` `prometheus-error-rate` détecte le pic d'erreurs (seuil critique `result[0] < 0.5`).
   4. Argo Rollouts passe le Rollout en `Degraded` et réduit immédiatement les pods Canary à 0 réplica.
-  5. 100% du trafic reste desservi par la version stable 1.0.0. Rollback accompli en moins de 30 secondes !
+  5. Résultat attendu du scénario : 100% du trafic reste desservi par la version stable 1.0.0, rollback en moins de 30 secondes (à démontrer en live).
 
 ### Démo 2 — Barrière d'Admission Kyverno & Rejet d'Image Non Signée Cosign
 - **Objectif** : Prouver qu'aucune image conteneur non approuvée cryptographiquement ne peut pénétrer en production.

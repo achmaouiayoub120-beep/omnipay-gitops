@@ -1,7 +1,7 @@
 # =============================================================================
 # values-tempo.yaml — Grafana Tempo pour OmniPay Zero-Trust (K3s)
 # Mode : Standalone (monolithique compact, consommation mémoire < 256Mi)
-# Auteur : P5 — Moad Helkamel | Date : Semaine 3 (S3)
+# Auteur : P5 — Moadh Elkamel | Date : Semaine 3 (S3)
 # =============================================================================
 
 tempo:

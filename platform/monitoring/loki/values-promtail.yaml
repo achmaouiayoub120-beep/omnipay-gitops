@@ -1,7 +1,7 @@
 # =============================================================================
 # values-promtail.yaml — Promtail DaemonSet pour OmniPay Zero-Trust (K3s)
 # Collecte /var/log/pods avec parsing Spring Boot multilignes
-# Auteur : P5 — Moad Helkamel | Date : 2026-11-21
+# Auteur : P5 — Moadh Elkamel | Date : 2026-11-21
 # Installation : helm install promtail grafana/promtail
 #                --namespace monitoring -f values-promtail.yaml
 # =============================================================================

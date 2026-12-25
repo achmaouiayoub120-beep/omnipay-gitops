@@ -1,7 +1,9 @@
 # SonarQube Community 10.x — Analyse Statique & Gouvernance Qualité Zero-Trust
 
+> Configuration cible versionnée dans Git ; SonarQube non déployé en live les 23-24 décembre 2026 (démonstration live partielle).
+
 **Projet** : OmniPay Zero-Trust  
-**Rôle** : P4 — Ingénieure Packaging, Registre Harbor, SonarQube & Supply Chain GitOps (Widad El Gharzaz)  
+**Rôle** : P4 — Étudiante Bachelor CSTC Packaging, Registre Harbor, SonarQube & Supply Chain GitOps (Widad El Gharzaz)  
 **Composants** : SonarQube Community 10.x, PostgreSQL 15, Ingress Traefik K3s  
 **Namespace Kubernetes** : `sonarqube`  
 

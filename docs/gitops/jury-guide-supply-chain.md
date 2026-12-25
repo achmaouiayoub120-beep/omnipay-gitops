@@ -1,7 +1,9 @@
 # Guide Jury — Architecture Supply Chain Security, Kyverno & Argo Rollouts (P4)
 
-**Projet** : OmniPay Zero-Trust (ESTC)  
-**Rôle P4** : Widad El Gharzaz — Ingénieure Plateforme, Supply Chain Security & Lead GitOps  
+> État honnête : politiques et chaîne **configurées et versionnées dans Git** ; démonstration live partielle (voir `docs/p4-delivery-validation.md`).
+
+**Projet** : OmniPay Zero-Trust (EST-SB)  
+**Rôle P4** : Widad El Gharzaz — Étudiante Bachelor CSTC Plateforme, Supply Chain Security & Lead GitOps  
 **Dépôt GitOps** : `omnipay-gitops`  
 **Cible d'exécution** : Cluster Kubernetes K3s (`omnipay-dev`, `omnipay-recette`, `omnipay-prod`)
 

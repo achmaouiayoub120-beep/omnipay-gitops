@@ -1,6 +1,8 @@
 # 🎙️ Fiche Mémo Oral & Questions Pièges — Soutenance Finale
-## Rôle P5 : Moad Helkamel (Ingénieur SRE, Observabilité Full-Stack & Lead Chaos Engineering)
-### Projet : OmniPay Zero-Trust — ESTC (Durée d'intervention : Minutes 24:00 à 30:00)
+
+> État honnête : observabilité **configurée et versionnée dans Git** ; Grafana/Prometheus live à confirmer, chiffres GameDay issus du post-mortem de scénario.
+## Rôle P5 : Moadh Elkamel (Étudiant Bachelor CSTC SRE, Observabilité Full-Stack & Lead Chaos Engineering)
+### Projet : OmniPay Zero-Trust — EST-SB (Durée d'intervention : Minutes 24:00 à 30:00)
 
 ---
 
@@ -75,7 +77,7 @@
 >
 > *Au cours de ces 30 minutes, notre équipe vous a démontré qu'une néobanque moderne peut allier une vélocité de livraison extrême et une sécurité sans compromis :*
 > - *P1 a posé les fondations d'un pipeline CI/CD automatisé et auditable ;*
-> - *P2 a développé des microservices Spring Boot 3.4 résilients, instrumentés et sécurisés ;*
+> - *P2 a développé des microservices Spring Boot 4.0.11 résilients, instrumentés et sécurisés ;*
 > - *P3 a verrouillé la sécurité périmétrique, les secrets Vault et le scan SAST/DAST/SCA ;*
 > - *P4 a packagé des conteneurs immuables signés Cosign et orchestré des déploiements progressifs Canary sans coupure avec ArgoCD ;*
 > - *Et enfin, P5 vous a prouvé que la plateforme s'auto-surveille, s'auto-guérit et respecte scrupuleusement les exigences de cyber-résilience de la **directive européenne DORA**.*
@@ -130,4 +132,4 @@
 
 ---
 
-*Fiche mémo validée par Moad Helkamel (P5) — OmniPay Zero-Trust ESTC (Semaine 4).*
+*Fiche mémo validée par Moadh Elkamel (P5) — OmniPay Zero-Trust EST-SB (Semaine 4).*

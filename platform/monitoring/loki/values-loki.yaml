@@ -1,7 +1,7 @@
 # =============================================================================
 # values-loki.yaml — Grafana Loki SingleBinary pour OmniPay Zero-Trust (K3s)
 # Mode : SingleBinary (1 pod monolithique) — optimisé ressources limitées K3s
-# Auteur : P5 — Moad Helkamel | Date : 2026-11-21
+# Auteur : P5 — Moadh Elkamel | Date : 2026-11-21
 # Installation : helm install loki grafana/loki
 #                --namespace monitoring -f values-loki.yaml
 # =============================================================================

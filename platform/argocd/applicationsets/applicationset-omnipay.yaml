@@ -2,7 +2,7 @@
 # OmniPay Zero-Trust — ApplicationSet Multi-Environnements (GitOps)
 # Génère automatiquement les applications ArgoCD pour dev, recette et prod
 # Dépôt source : https://github.com/achmaouiayoub120-beep/omnipay-gitops.git
-# Rôle P4 : Ingénieure Packaging, Registre Harbor & Supply Chain GitOps
+# Rôle P4 : Étudiante Bachelor CSTC Packaging, Registre Harbor & Supply Chain GitOps
 # ==============================================================================
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet

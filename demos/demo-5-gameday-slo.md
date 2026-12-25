@@ -1,4 +1,6 @@
 # Démo 5 — Game Day & Résilience SLO
+
+> Guide de scénario : les valeurs de disponibilité/SLO ci-dessous sont des **valeurs cibles du scénario**, non des mesures live vérifiées.
 ## OmniPay Zero-Trust | Rôle P5 — Fiabilité & Observabilité | Semaine 2
 
 **Objectif** : Démontrer au jury le cycle complet SRE en 15 minutes :
@@ -338,4 +340,4 @@ curl -X POST http://<NODE_IP>:30903/api/v2/silences \
 
 ---
 
-*Document rédigé par P5 — Moad Helkamel | OmniPay Zero-Trust ESTC | Semaine 2*
+*Document rédigé par P5 — Moadh Elkamel | OmniPay Zero-Trust EST-SB | Semaine 2*

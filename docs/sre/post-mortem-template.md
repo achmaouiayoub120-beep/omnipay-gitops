@@ -1,4 +1,6 @@
 # 📋 Modèle de Post-Mortem SRE (Blameless Post-Mortem)
+
+> Modèle de post-mortem : les valeurs chiffrées ci-dessous sont un **exemple fictif** à remplacer par les mesures réelles.
 ## OmniPay Zero-Trust | Gouvernance Fiabilité & Observabilité (Rôle P5)
 
 > **Philosophie Google SRE** : Un post-mortem n'a pas pour but de blâmer un individu, mais de comprendre les faiblesses systémiques de l'architecture et des processus pour immuniser la plateforme contre des pannes futures.
@@ -15,7 +17,7 @@
 | **Date & Heure Début (UTC)** | `AAAA-MM-JJ HH:MM:SS` |
 | **Date & Heure Résolution (UTC)** | `AAAA-MM-JJ HH:MM:SS` |
 | **Durée totale d'interruption** | `X minutes / secondes` |
-| **Lead Investigator (SRE P5)** | Moad Helkamel |
+| **Lead Investigator (SRE P5)** | Moadh Elkamel |
 | **Équipe de réponse** | P2 (Backend), P3 (CI/CD), P4 (Packaging & GitOps), P5 (SRE) |
 | **Services impactés** | `auth-service` / `transaction-service` / `notification-service` / `postgres` |
 
@@ -51,7 +53,7 @@ Exemple :
 | **T+00:30** | PrometheusRule | L'alerte `OmniPayMicroserviceDown` ou `OmniPayBurnRateCritical` passe à l'état `PENDING` |
 | **T+00:45** | Alertmanager | Déclenchement de l'alerte à l'état `FIRING`, transmission au webhook Discord / Telegram |
 | **T+01:00** | Équipe SRE / K3s | K3s kubelet planifie un nouveau conteneur sain sur le nœud |
-| **T+01:15** | Conteneur | Démarrage Spring Boot 3.4 et passage des Readiness Probes `/actuator/health` |
+| **T+01:15** | Conteneur | Démarrage Spring Boot 4.0.11 et passage des Readiness Probes `/actuator/health` |
 | **T+01:30** | Alertmanager | Détection de retour à la normale, émission de la notification `[RESOLVED]` |
 
 ---
@@ -105,4 +107,4 @@ Exemple :
 
 ---
 
-*Modèle certifié conforme aux standards SRE Google / OmniPay Zero-Trust ESTC (Semaine 3).*
+*Modèle certifié conforme aux standards SRE Google / OmniPay Zero-Trust EST-SB (Semaine 3).*
