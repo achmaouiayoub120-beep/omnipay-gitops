@@ -1,7 +1,9 @@
 # Mémo Oral Soutenance — Rôle P4 (18:00 à 24:00)
 
-**Intervenante** : Widad El Gharzaz (P4) — Ingénieure Plateforme, Supply Chain Security & Lead GitOps  
-**Projet** : OmniPay Zero-Trust (ESTC)  
+> Plan B oral : si le live n'est pas disponible, présenter la configuration Git et les captures datées, sans annoncer Synced/Healthy sans preuve du jour.
+
+**Intervenante** : Widad El Gharzaz (P4) — Étudiante Bachelor CSTC Plateforme, Supply Chain Security & Lead GitOps  
+**Projet** : OmniPay Zero-Trust (EST-SB)  
 **Créneau** : **18:00 → 24:00** (6 minutes chrono)  
 **Séquence** : Positionnement Supply Chain & GitOps → **Démo 2 Live (~2 min)** → **Démo 1 Live (~3 min)** → Transition vers **Moad (P5 — SRE & Observabilité)**
 
@@ -26,7 +28,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **18:00 – 18:45** | 45s | **Positionnement Supply Chain & GitOps** | Montrer schéma ou UI Harbor + ArgoCD (`omnipay-environments`). | « Jenkins ne touche jamais à la prod : GitOps Pull + registre Harbor durci + Cosign + Kyverno. » |
 | **18:45 – 20:45** | 2m 00s | **Démo 2 Live : Admission Kyverno + Cosign** | Lancer `bash scripts/run-demo-2-kyverno-live.sh` (ou `.ps1`). | Scénarios A (image non signée rejetée), B (`privileged`/`runAsUser: 0` rejetés), C (image signée Harbor `Running`). |
-| **20:45 – 23:30** | 2m 45s | **Démo 1 Live : Canary & Auto-Rollback** | Lancer `bash scripts/run-demo-1-canary-live.sh` (ou `.ps1`). | `v1.0.0` 100% → Canary `v2.0.0-unstable` à 10% → 5xx > 2% via Prometheus → rollback `< 30s` sans coupure. |
+| **20:45 – 23:30** | 2m 45s | **Démo 1 Live : Canary & Auto-Rollback** | Lancer `bash scripts/run-demo-1-canary-live.sh` (ou `.ps1`). | `v1.0.0` 100% → Canary `v2.0.0-unstable` à 10% → 5xx ≥ 0,5 % (seuil du manifeste) via Prometheus → rollback `< 30s` sans coupure. |
 | **23:30 – 24:00** | 30s | **Synthèse & Transition vers Moad (P5)** | Pointer vers l'`AnalysisRun` et la requête PromQL. | Passage de relais naturel : « Les métriques utilisées par notre rollback proviennent du socle SRE de Moad (P5). » |
 
 ---

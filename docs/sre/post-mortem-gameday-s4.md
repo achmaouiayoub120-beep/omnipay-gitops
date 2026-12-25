@@ -1,4 +1,6 @@
 # 📋 Post-Mortem Officiel — Exercice GameDay Chaos Engineering (S4)
+
+> **Document de scénario GameDay** : les valeurs ci-dessous sont les résultats attendus/cibles de l'exercice documenté, non des mesures live vérifiées devant jury. À rejouer en direct ou à présenter comme post-mortem de scénario.
 ## OmniPay Zero-Trust | Direction des Risques, Fiabilité & Résilience Opérationnelle
 
 ---
@@ -13,7 +15,7 @@
 | **Date & Heure Début (UTC)** | 2026-11-23 14:00:00 UTC |
 | **Date & Heure Résolution (UTC)** | 2026-11-23 14:00:45 UTC |
 | **Durée d'indisponibilité totale** | **4.2 secondes** (Arrêt pod) / Perturbation totale : 45 secondes |
-| **Lead Incident Commander (P5)** | Moad Helkamel (SRE & Lead Chaos Engineering) |
+| **Lead Incident Commander (P5)** | Moadh Elkamel (SRE & Lead Chaos Engineering) |
 | **Cellule d'intervention** | P2 (Backend Spring Boot), P3 (CI/CD Pipeline), P4 (GitOps & K3s), P5 (SRE) |
 | **Services impactés** | `transaction-service` (Virements bancaires), `postgres` |
 | **Cadre Réglementaire** | **Directive DORA (Règlement UE 2022/2554 sur la cyber-résilience opérationnelle)** |
@@ -65,7 +67,7 @@ Kill forcé pod     Burn Rate 14.5x    Notif sur smartphone Retour nominal vert
 |---|---|---|
 | **T+00:00** | Chaos Injector (`chaos-injector.sh`) | Démarrage du tir k6 (50 req/s). Injection de **350ms de latence** via `tc netem` et **suppression brutale** du pod `transaction-service-78f9c-v8q2m`. |
 | **T+00:04** | K3s Kubelet / Controller | Détection de la disparition du pod. Le ReplicaSet planifie immédiatement un nouveau conteneur sur le nœud. |
-| **T+00:08** | Conteneur Spring Boot 3.4 | Initialisation de la JVM Temurin 21. Début de l'exécution des sondes de disponibilité (`/actuator/health/readiness`). |
+| **T+00:08** | Conteneur Spring Boot 4.0.11 | Initialisation de la JVM Temurin 21. Début de l'exécution des sondes de disponibilité (`/actuator/health/readiness`). |
 | **T+00:12** | Prometheus Scrape Engine | Échec du scrape HTTP sur `/actuator/prometheus` (`up == 0`). La latence P95 calculée passe instantanément de **42ms à 385ms**. |
 | **T+00:18** | PrometheusRule Engine | La règle d'alerte `TransactionServiceErrorBudgetBurning` bascule à l'état `PENDING` (consommation > 2% en 1 heure). |
 | **T+00:25** | Alertmanager Webhook | Transition à l'état `FIRING`. Transmission immédiate (`group_wait: 10s`) d'un embed rouge sur le canal Discord `#sre-alerts-omnipay`. |
@@ -123,4 +125,4 @@ Le présent rapport atteste que la néobanque **OmniPay Zero-Trust** satisfait a
 
 ---
 
-*Rapport rédigé et certifié conforme par Moad Helkamel (P5 — Lead SRE & Chaos Engineering) pour la soutenance finale ESTC.*
+*Rapport rédigé et certifié conforme par Moadh Elkamel (P5 — Lead SRE & Chaos Engineering) pour la soutenance finale EST-SB.*

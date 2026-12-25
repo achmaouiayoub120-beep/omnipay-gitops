@@ -1,4 +1,6 @@
 # Démonstration 3 — Pipeline DevSecOps & Chaîne d'Approvisionnement Logicielle de Bout en Bout
+
+> Guide de scénario : les chiffres cités sont des exemples sauf mention contraire ; faits de référence du projet : 158 tests (73 JUnit + 85 Vitest) dans `omnipay-app`, Spring Boot 4.0.11 / Java 21, JWT HS256 (1 h).
 ## OmniPay Zero-Trust | Rôle P1 — Chef Technique & Lead CI/CD DevSecOps (Semaine 3)
 
 ---
@@ -132,7 +134,7 @@ Sur la branche `develop`, un commit propre est validé.
 
 #### Étape 3.4 : Déploiement GitOps en Dev & Smoke-Tests (Stage 9)
 - Le script `promote-release.sh` met à jour `envs/dev/kustomization.yaml` sur `omnipay-gitops`.
-- ArgoCD synchronise instantanément (`Synched` / `Healthy`).
+- ArgoCD synchronise instantanément (`Synced` / `Healthy`).
 - Les smoke-tests s'exécutent en direct :
   ```text
   [SMOKE-TESTS] Validation Rapide Post-Déploiement

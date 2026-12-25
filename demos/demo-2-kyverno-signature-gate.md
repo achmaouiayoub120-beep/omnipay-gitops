@@ -1,7 +1,9 @@
 # Démonstration 2 — Barrière d'Admission Zero-Trust & Rejet d'Image Non Signée (Kyverno + Cosign)
 
+> Guide de scénario : les sorties `kubectl` ci-dessous sont des **exemples de sorties attendues** ; politique configurée dans Git, à confirmer en live.
+
 **Projet** : OmniPay Zero-Trust  
-**Rôle** : P4 — Ingénieure Packaging, Registre Harbor, SonarQube & Supply Chain GitOps (Widad El Gharzaz)  
+**Rôle** : P4 — Étudiante Bachelor CSTC Packaging, Registre Harbor, SonarQube & Supply Chain GitOps (Widad El Gharzaz)  
 **Composants démontrés** : Kyverno Admission Controller, Sigstore Cosign, Registre OCI Harbor, Kubernetes K3s  
 **Objectif pour le jury** : Démontrer le verrouillage cryptographique absolu de la chaîne d'approvisionnement logicielle (*Supply Chain Security*). Tout conteneur qui ne possède pas une signature numérique valide émise par l'autorité CI d'OmniPay est intercepté et rejeté sans concession à l'entrée du cluster Kubernetes, protégeant la banque contre toute injection d'image pirate, vulnérable ou non certifiée.
 

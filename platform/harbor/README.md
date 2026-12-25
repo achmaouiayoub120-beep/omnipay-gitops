@@ -1,7 +1,9 @@
 # Registre Privé OCI Harbor — Durcissement & Supply Chain Zero-Trust
 
+> Configuration cible versionnée dans Git ; Harbor non déployé en live les 23-24 décembre 2026 (démonstration live partielle).
+
 **Projet** : OmniPay Zero-Trust  
-**Rôle** : P4 — Ingénieure Packaging, Registre Harbor, SonarQube & Supply Chain GitOps (Widad El Gharzaz)  
+**Rôle** : P4 — Étudiante Bachelor CSTC Packaging, Registre Harbor, SonarQube & Supply Chain GitOps (Widad El Gharzaz)  
 **Composants** : Harbor v2.x, Scanner Trivy, Base PostgreSQL, Redis Cache, Storage local-path  
 **Namespace Kubernetes** : `harbor`  
 **URL d'Accès** : `http://harbor.omnipay.local:30002` (NodePort `30002`)  

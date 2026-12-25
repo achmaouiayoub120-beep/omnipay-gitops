@@ -36,7 +36,7 @@ Tempo permet d'isoler en un clic quelle composante consomme le plus de latence o
 
 ---
 
-## 2. Spécification OpenTelemetry pour les Microservices (Spring Boot 3.4 / Java 21)
+## 2. Spécification OpenTelemetry pour les Microservices (Spring Boot 4.0.11 / Java 21)
 
 ### A. Dépendances Maven (`pom.xml` des microservices P2)
 
@@ -82,7 +82,7 @@ management:
 
 ### C. Propagation HTTP (RestTemplate / WebClient / FeignClient)
 
-Spring Boot 3.4 avec Micrometer Tracing injecte automatiquement l'en-tête standard **W3C `traceparent`** dans les appels sortants :
+Spring Boot 4.0.11 avec Micrometer Tracing injecte automatiquement l'en-tête standard **W3C `traceparent`** dans les appels sortants :
 
 Exemple d'en-tête propagé :
 ```http
